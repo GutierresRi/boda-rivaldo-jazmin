@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda Rivaldo & Jazmín 💙</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* VIDEO FONDO */
+video {
+  position:fixed;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+/* PUERTAS */
+#puertas {
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  z-index:10;
+}
+
+.puerta {
+  width:50%;
+  height:100%;
+  background:#0a1f44;
+  transition:2s;
+}
+
+.izq {transform:translateX(0);}
+.der {transform:translateX(0);}
+
+.abrir .izq {transform:translateX(-100%);}
+.abrir .der {transform:translateX(100%);}
+
+/* CONTENIDO */
+#contenido {display:none;padding:20px;}
+
+/* BOTON */
+button {
+  padding:15px 25px;
+  background:#3fa9f5;
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-size:18px;
+}
+
+/* ANILLOS */
+.anillo {
+  position:absolute;
+  font-size:30px;
+  animation:flotar 6s infinite ease-in-out;
+}
+
+@keyframes flotar {
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+  100%{transform:translateY(0);}
+}
+
+/* PARTÍCULAS */
+.particula {
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  opacity:0.7;
+  animation:brillo 5s infinite;
+}
+
+@keyframes brillo {
+  0%{opacity:0;}
+  50%{opacity:1;}
+  100%{opacity:0;}
+}
+
+/* GALERIA */
+.galeria img {
+  width:100px;
+  margin:5px;
+  border-radius:10px;
+}
+
+/* FORM */
+input {
+  padding:10px;
+  margin:5px;
+  border-radius:5px;
+  border:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  h1{font-size:25px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+<video autoplay muted loop>
+<source src="https://www.w3schools.com/howto/rain.mp4">
+</video>
+
+<!-- PUERTAS -->
+<div id="puertas">
+  <div class="puerta izq"></div>
+  <div class="puerta der"></div>
+</div>
+
+<!-- INICIO -->
+<div id="inicio" style="position:absolute;top:40%;width:100%;">
+<h1>💙 Rivaldo & Jazmín 💙</h1>
+<p>Tenemos el honor de invitarte 💍</p>
+<button onclick="abrir()">Abrir Invitación</button>
+</div>
+
+<!-- CONTENIDO -->
+<div id="contenido">
+
+<audio id="musica" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<h2>¡Nos casamos! 💍</h2>
+<p>9 de Mayo 2026</p>
+
+<div id="contador"></div>
+
+<!-- ANILLOS -->
+<div class="anillo" style="left:10%;">💍</div>
+<div class="anillo" style="left:80%;">💍</div>
+
+<!-- PARTÍCULAS -->
+<script>
+for(let i=0;i<30;i++){
+  let p=document.createElement("div");
+  p.className="particula";
+  p.style.left=Math.random()*100+"%";
+  p.style.top=Math.random()*100+"%";
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- GALERIA -->
+<div class="galeria">
+<h3>Momentos 💖</h3>
+<img src="https://picsum.photos/100?1">
+<img src="https://picsum.photos/100?2">
+<img src="https://picsum.photos/100?3">
+</div>
+
+<!-- UBICACION -->
+<a href="https://maps.google.com" target="_blank">📍 Ver ubicación</a>
+
+<!-- WHATSAPP -->
+<br><br>
+<a href="https://wa.me/593000000000?text=Confirmo%20mi%20asistencia">📲 Confirmar WhatsApp</a>
+
+<!-- FORM -->
+<h3>Confirmación</h3>
+<form onsubmit="enviar(event)">
+<input type="text" placeholder="Nombre" required><br>
+<input type="number" placeholder="Número de invitados"><br>
+<button type="submit">Enviar</button>
+</form>
+
+</div>
+
+<script>
+function abrir(){
+  document.getElementById("puertas").classList.add("abrir");
+
+  setTimeout(()=>{
+    document.getElementById("puertas").style.display="none";
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("contenido").style.display="block";
+    document.getElementById("musica").play();
+  },2000);
+}
+
+/* CONTADOR */
+let fecha=new Date("May 9, 2026").getTime();
+
+setInterval(()=>{
+  let now=new Date().getTime();
+  let d=fecha-now;
+
+  let dias=Math.floor(d/(1000*60*60*24));
+  let h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  let m=Math.floor((d%(1000*60*60))/(1000*60));
+  let s=Math.floor((d%(1000*60))/1000);
+
+  document.getElementById("contador").innerHTML=
+  dias+"d "+h+"h "+m+"m "+s+"s";
+},1000);
+
+/* FORM */
+function enviar(e){
+  e.preventDefault();
+  alert("Gracias por confirmar 💙");
+}
+</script>
+
+</body>
+</html>
